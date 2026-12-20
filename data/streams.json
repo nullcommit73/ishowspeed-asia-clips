@@ -3,5 +3,19 @@
   "settings": {
     "maxClipsPerStream": 10
   },
-  "streams": []
+  "streams": [{
+  "id": "china-shanghai-2026-12-08",
+  "country": "China",
+  "city": "Shanghai",
+  "title": "Shangai, China Stream",
+  "date": "2026-12-07",
+  "utcOffset": "+08:00",
+  "startTime": "11:00:00",
+  "videoUrl": "https://www.youtube.com/live/FWJVFJXMqPU?si=Ev6Y71dZfkMt_WHn",
+  "videoDuration": "5:39:54",
+  "clips": [
+    { "file": "shanghai_calligraphy (ss).png", "title": "Traditional Calligraphy Lesson", "capturedAt": "12:04:00" }
+  ]
+}]
+  ]
 }
