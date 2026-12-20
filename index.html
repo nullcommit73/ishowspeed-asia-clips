@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="description" content="IShowSpeed Asia Clips: an unofficial fan archive of screenshots from the Asia Tour streams, each traced to the minute it happened in the video, plus one recap collage per stream.">
+  <title>IShowSpeed Asia Clips</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IShowSpeed Asia Clips">
+  <meta property="og:description" content="Unofficial fan archive of screenshots from the IShowSpeed Asia Tour streams, each traced to its minute in the video.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d10'/%3E%3Cpath d='M7 12V7h5M20 7h5v5M25 20v5h-5M12 25H7v-5' fill='none' stroke='%23ff3b4a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23ff3b4a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+
+  <header class="app-header" id="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#/" aria-label="IShowSpeed Asia Clips, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+          <path d="M7 12V7h5M20 7h5v5M25 20v5h-5M12 25H7v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="3.2" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">IShowSpeed <b>Asia Clips</b></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link" data-view="streams" href="#/">Streams</a>
+        <a class="nav-link" data-view="recaps" href="#/recaps">Recaps</a>
+        <a class="nav-link" data-view="tools" href="#/tools/import">Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container main" tabindex="-1">
+    <p id="boot" class="boot" role="status">Loading the archive...</p>
+    <noscript><p class="notice notice-error">This archive needs JavaScript to read its data and show the clips.</p></noscript>
+  </main>
+
+  <footer class="app-footer" id="site-footer">
+    <div class="container footer-row">
+      <p>Unofficial fan archive. Not affiliated with IShowSpeed or his team. Every screenshot belongs to the original stream.</p>
+      <p class="footer-keys"><kbd>Esc</kbd> close <kbd>&larr;</kbd><kbd>&rarr;</kbd> browse <kbd>+</kbd><kbd>-</kbd> zoom <kbd>0</kbd> fit <kbd>1</kbd> actual size <kbd>C</kbd> compare</p>
+    </div>
+  </footer>
+
+  <div id="inspector" class="inspector" role="dialog" aria-modal="true" aria-label="Clip inspector" hidden>
+    <div class="insp-main">
+      <div class="insp-bar">
+        <button id="insp-close" class="btn" type="button">Close <kbd>Esc</kbd></button>
+        <div id="insp-title" class="insp-title"></div>
+        <div class="insp-zoom" role="group" aria-label="Zoom controls">
+          <button id="z-out" class="btn btn-icon" type="button" aria-label="Zoom out">&minus;</button>
+          <output id="z-read" class="z-read" aria-live="off">100%</output>
+          <button id="z-in" class="btn btn-icon" type="button" aria-label="Zoom in">+</button>
+          <button id="z-fit" class="btn" type="button">Fit <kbd>0</kbd></button>
+          <button id="z-one" class="btn" type="button">1:1 <kbd>1</kbd></button>
+          <button id="z-cmp" class="btn" type="button" aria-pressed="false">Compare <kbd>C</kbd></button>
+        </div>
+      </div>
+      <div id="insp-stages" class="insp-stages">
+        <div id="stage-a" class="stage" tabindex="0" role="img" aria-label="Image viewer. Drag to pan, scroll to zoom, double-click to toggle zoom.">
+          <img id="img-a" class="stage-img" alt="" draggable="false">
+          <div id="minimap" class="minimap" hidden>
+            <img id="mini-img" alt="" loading="lazy" draggable="false">
+            <div id="mini-rect" class="mini-rect"></div>
+          </div>
+          <p id="coords" class="coords mono" aria-hidden="true"></p>
+        </div>
+        <div id="stage-b" class="stage" hidden>
+          <img id="img-b" class="stage-img" alt="" loading="lazy" draggable="false">
+          <label class="cmp-pick"><span class="sr-only">Clip to compare with</span><select id="cmp-select" class="select"></select></label>
+        </div>
+      </div>
+    </div>
+    <aside id="insp-side" class="insp-side" aria-label="Clip details"></aside>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="js/security.js"></script>
+  <script src="js/time.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/dom.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/recaps.js"></script>
+  <script src="js/collage.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

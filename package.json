@@ -1,0 +1,11 @@
+{
+  "name": "ishowspeed-asia-clips",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unofficial fan archive of IShowSpeed Asia Tour stream screenshots, each traced to its video timestamp, plus recap collages per country.",
+  "scripts": {
+    "test": "node tests/run.js",
+    "serve": "npx --yes serve ."
+  },
+  "license": "UNLICENSED"
+}
