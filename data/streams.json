@@ -3,19 +3,20 @@
   "settings": {
     "maxClipsPerStream": 10
   },
-  "streams": [{
-  "id": "china-shanghai-2026-12-08",
+  "streams": [
+    {
+  "id": "china-shanghai-2026-12-07",
   "country": "China",
   "city": "Shanghai",
-  "title": "Shangai, China Stream",
+  "title": "Shangai Stream",
   "date": "2026-12-07",
   "utcOffset": "+08:00",
   "startTime": "11:00:00",
-  "videoUrl": "https://www.youtube.com/live/FWJVFJXMqPU?si=Ev6Y71dZfkMt_WHn",
+  "videoUrl": "https://www.youtube.com/live/FWJVFJXMqPU?si=I-CM7crCOTHzI7QK",
   "videoDuration": "5:39:54",
   "clips": [
-    { "file": "shanghai_calligraphy (ss).png", "title": "Traditional Calligraphy Lesson", "capturedAt": "12:04:00" }
+    { "file": "shangai_calligraphy (ss).png", "title": "Traditional Calligraphy Lesson", "capturedAt": "12:04:00" }
   ]
-}]
+}
   ]
 }
